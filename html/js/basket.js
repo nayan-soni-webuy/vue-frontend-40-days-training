@@ -26,3 +26,57 @@ const removeFromBasket = (basket, productId) => {
         return item.id !== productId
     });
 } 
+
+// ------- update quantity of any product in basket --------
+// if quantity is 0 or lesser then remove from basket 
+const updateBasketProductQuantity = (basket, productId, quantity) => { //(existingbasket, product id, updateto quantity)
+    if(quantity <= 0) {
+        return removeFromBasket(basket, productId);
+    }
+    return basket.map((item) => {
+        return item.id === productId ? {...item, quantity} : item;
+    });
+}
+
+
+// basket summary: total items, sub-total, delivery charge, final total
+// free delivery limit or delivery charg region ke acc config se aayenge (later)
+const getBasketSummary = (basket, freeDeliveryLimit = 100, deliveryCharge = 0) => {
+    
+    //total quantity of products
+    const itemCount = basket.reduce((count, item) => {
+        return count + item.quantity;
+    }, 0);
+    //products ka total price
+    const subtotal = basket.reduce((sum, item) => {
+        return sum + item.price * item.quantity;
+    },0);
+    //subtotal + delivery
+    const delivery = subtotal >= freeDeliveryLimit || subtotal === 0
+        ? 0
+        : deliveryCharge;
+
+    return {
+        itemCount, //total items
+        subtotal: Math.round(subtotal * 100) /100, //subtotal of all items
+        delivery, //delivery charg
+        total: Math.round((subtotal + delivery) * 100) /100,
+    };
+};
+
+// before login guest basket, after login saved basket ko add krna h 
+// ...baskets se jitne chahe baskets pas kr sakr h 
+const mergeBaskets = (...baskets) => {
+    
+    return baskets.reduce((merged, basket) => {
+        let result = merged;
+        basket.forEach((item) => {
+            for(let i = 0; i < item.quantity; i++) {
+                result = addToBasket(result, item);
+            }
+        });
+        return result; 
+    }, []); //initally merged basket empty array h
+
+};
+
