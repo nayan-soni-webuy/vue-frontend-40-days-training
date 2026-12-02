@@ -1,0 +1,150 @@
+body {
+    margin: 0;
+    /* background: #f4f4f4; */
+    font-family: sans-serif;
+}
+
+/*########## main container  ##########*/
+.todo-app {
+    border: 1px solid red;
+    width: 50%;
+    margin: 40px auto;
+    padding: 30px;
+}
+
+h1 {
+    margin-top: 0;
+    text-align: center;
+}
+
+/* ########## form  ##########*/
+#task-form div {
+    margin-bottom: 15px;
+}
+
+#task-form label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+#task-form input,
+#task-form textarea,
+#task-form select {
+    width: 100%;
+    padding: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+/* (add task) btn  */
+button {
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+/* ########## item list  ##########*/
+.list-header {
+    border: 1px solid green;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+#task-count {
+    padding: 10px;
+    background: #bad7fc;
+    color: #1d4ed8;
+    border-radius: 18px;
+    font-size: 14px;
+}
+
+/* ##### unordered list  ######*/
+#task-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ek last ki item strip */
+.task {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+
+/* item strip ki top row (checlbox, title, badge) aur bottm row (dueDate, edit/dlt btn's) */
+.task-top,
+.task-bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-title {
+    flex: 1;
+}
+
+input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.task-bottom {
+    justify-content: space-between;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* completed task title cut aur grey  */
+.task.completed 
+.task-title {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* priority / completed badge */
+.badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.badge-high {
+    background: #fde2e2; 
+    color: #b91c1c;
+}
+.badge-medium {
+    background: #ffedd5;
+    color: #b45309;
+}
+.badge-low {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+.badge-completed {
+    background: #d9f5e3;
+    color: #15803d;
+}
+
+
+
+/* edit/dlt task buttons */
+.icon-btn {
+    padding: 4px;
+    /* border: 0; */
+    background: none;
+}
+
+.task-actions {
+    display: flex;
+    gap: 5px;
+}
+
+#empty-message {
+    text-align: center;
+    color: #777;
+}
