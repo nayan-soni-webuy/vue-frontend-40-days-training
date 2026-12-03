@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day-08 : data exercises</title>
+</head>
+
+<body>
+    <h1>Day 08 - Arrays & Objects</h1>
+
+    <p>resutls in console</p>
+
+    <script src="js/data/products.js"></script>
+    <script src="js/basket.js"></script>
+    <script src="js/data-exercises.js"></script>
+
+    <script>
+        fetchProducts().then((data) => {
+            // console.log(data);
+            console.log('------------------------- basket ----------------------------------');
+            let basket = [];
+            basket = addToBasket(basket, products[0]); //Essence
+            basket = addToBasket(basket, products[0]); //Essence -> quantity 2
+            basket = addToBasket(basket, products[6]); // Calvin
+            basket = addToBasket(basket, products[7]);
+            basket = addToBasket(basket, products[8]);
+            basket = addToBasket(basket, products[9]);
+            
+            console.log('After adding products into Basket:');
+            console.table(basket);
+
+            basket = removeFromBasket(basket, products[6].id); //id:7 wala product remove ho jayega
+            console.log('After removing one product id:7 from basket: ');
+            console.table(basket);
+
+            //Basket me kisi product ki quantity update krna
+            console.log('Basket after updating product quantity:');
+            basket = updateBasketProductQuantity(basket, products[0].id, 5);
+            console.table(basket);
+
+            //product remove ho jayega bec quantity = 0
+            console.log('Updated basket after quantity is 0:');
+            basket = updateBasketProductQuantity(basket, products[0].id, 0);
+            console.table(basket);
+
+            console.log('basket summary:', getBasketSummary(basket, 100, 3.99)); //(existingbasket, freedeliverylimit, deliverycharge)
+            basket = updateBasketProductQuantity(basket, 9, 0); //(existingbasket, productId, upadted quantity)... product id=9 hata dia
+            console.log("Updated basket after removing product id = 9:");
+            console.table(basket);
+
+            //login ke pahle guest or login baad saved baskets merge krna
+            console.log("After Merging Guest and Saved Baskets:");
+            // console.log('merged:', mergeBaskets(basket, [{id: 1, name: 'Xbox', price: 350, quantity: 6}]));
+            const savedBasket = [{id: 1, name: 'Xbox', price: 350, quantity: 6}];
+            const mergedBasket = mergeBaskets(basket, savedBasket);
+            console.table(mergedBasket); //merged basket
+
+
+            console.log('------------------------- map ----------------------------------');
+            console.log('Product names:', getProductNames(products));
+            
+            console.log("Products Price After Tax added: ");
+            console.table(addPriceWithTax(products.slice(0, 3), 20)); // (first 3 products, 20 % tax)
+
+            console.log("Show only imp data for Product card: id, title, price, rating, stock");
+            console.table(getCardData(products.slice(0, 3)));
+
+
+            console.log('------------------------- filters ----------------------------------');
+            // sirf smartphones lana max 300 tak ka aur stock me hona chahiye , baki filters automatic default values lenge like- min price 0...
+            console.table(applyFilters(products, {category: 'smartphones', maxPrice: 300, inStockOnly: true}) ); //applyFilters(products array, object)
+            console.table(searchProducts(products, 'apple')); //searchProducts(array, searchText), func har product k nam, brand, category me searchtext=apple dekhega
+
+            console.log('------------------------- sort & reduce ----------------------------------');
+            
+            //print unique brands, remove duplicate... 
+            console.log('brands:', getUniqueBrands(products));
+            console.log('update: ', updateProduct(products[0], { price: 299 }));
+            console.log('split: ', splitProduct(products[0]));
+            console.log('groups: ', groupByCategory(products));
+            console.log('Total Category:', getCategoryCounts(products)); 
+
+            console.log("Printing Categories and theree counts: ");
+            console.table(getCategorySummary(products));
+            
+            console.log('printing products - sorted based on price: desc');
+            console.table(sortProducts(products, 'price', 'desc').slice(0, 5));
+
+            console.log('3 Top Rated prouducts are: ');
+            console.table(getTopRated(products, 3)); //3 top rated products print honge
+
+
+
+        }).catch((error) => {
+            if (!navigator.onLine) {
+                console.error('Failed because of internet loss!!')
+                alert('Failed because of internet loss!!')
+            }
+            console.error('# Api response failed to load... #', error.message);
+        });
+
+    </script>
+</body>
+
+</html>
