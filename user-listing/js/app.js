@@ -13,12 +13,16 @@ const nextButton = document.getElementById('next-btn');
 const searchForm = document.getElementById('search-form');
 const searchInput = document.getElementById('search-input');
 
+const searchButton = searchForm.querySelector('button');
+
 
 let allUsers = []; //fetched from api
 let filteredUsers = []; //users after search
 
 let currentPage = 1;
 let pageGroup = 0; // 0-> pages 1-5 dikhega, 1-> pages 6-10 dikhega bottom me...
+
+let isLoading = false; //if req is running, dont run it again
 
 
 const USERS_PER_PAGE = 10;
@@ -33,6 +37,64 @@ function formatBirthDate(birthDate) {
 
     return day + ' ' + MONTHS[month - 1] + ' ' + year;
 }
+
+// setSearchEnabled, showLoading, showError, showEmptoy funcs handle all 3 api states
+function setSearchEnabled(enabled) {
+    searchInput.disabled = !enabled;
+    searchButton.disabled = !enabled;
+}
+
+
+function showLoading() {
+    filteredUsers = [];
+    updatePagination(); //loading pe pagination khali kia
+    
+    userGrid.innerHTML = `
+        <div class="state-box">
+            <div class="spinner" role="status" aria-label="Loading users">
+
+            </div>
+
+            <p>Loading users...</p>
+        </div>`;
+}
+
+
+function showError(message) {
+    filteredUsers = [];
+    updatePagination();
+    userGrid.innerHTML = `
+        <div class="state-box">
+            <i class="fa-solid fa-circle-exclamation error-icon"></i>
+            <h2>Something went wrong</h2>
+            <p>${message}</p>
+            <button type="button" class="retry-btn">Retry</button>
+        </div>
+        `;
+}
+
+
+function showEmpty() {
+    if(allUsers.length === 0) {
+        userGrid.innerHTML = `
+            <div class="state-box">
+                <i class="fa-solid fa-user-slash empty-icon"></i>
+                <h2>No users available</h2>
+                <p>There are no users to show right now.<p>
+            </div>`;
+    } else {
+        userGrid.innerHTML = `
+            <div class="state-box">
+                <i class="fa-solid fa-magnifying-glass empty-icon"></i>
+                <h2>No users found</h2>
+                <p>No users match your search.</p>
+
+                <button type="button" class="clear-btn">Clear search</button>
+            </div>`;
+    }
+}
+
+
 
 // ik user card 
 function createUserCard(user) {
@@ -132,6 +194,22 @@ searchForm.addEventListener('submit', function(event) {
 });
 
 
+userGrid.addEventListener('click', function(event) {
+    // retry btn 
+    if(event.target.closest('.retry-btn')) {
+        startApp(); //api dubara
+    }
+    // clear search btn 
+    if(event.target.closest('.clear-btn')) {
+        searchInput.value = '';
+        filteredUsers = allUsers;
+        currentPage = 1;
+        pageGroup = 0;
+        showUsers();
+    }
+});
+
+
 // display users of current page 
 function showUsers() {
 
@@ -140,7 +218,7 @@ function showUsers() {
     const userOnThisPage = filteredUsers.slice(start, start + USERS_PER_PAGE);
 
     if(userOnThisPage.length === 0) {
-        userGrid.innerHTML = '<p class="message">No users found.</p>';
+        showEmpty();
     } else {
         userGrid.innerHTML = userOnThisPage.map(createUserCard).join('');
     }
@@ -151,20 +229,30 @@ function showUsers() {
 
 // load users when page opens 
 async function startApp() {
-    
-    userGrid.innerHTML = '<p class="message">Loading users...</p>';
+    if(isLoading) {
+        return; //first req is running...
+    }
+
+    isLoading = true;
+    setSearchEnabled(false);
+    showLoading();
+    // userGrid.innerHTML = '<p class="message">Loading users...</p>';
 
     try{
         allUsers = await fetchAllUsers();
         filteredUsers = allUsers; //shuru me koi fitler ni
-        showUsers();
+        currentPage = 1;
+        pageGroup = 0;
+        showUsers(); 
+        setSearchEnabled(true);
 
     } catch (error) {
         console.log(error);
-
-        // day 13 loading/error states later banyunga 
-        userGrid.innerHTML = '<p class="message">Failed to load users. Please try again</p>';
-
+        showError(error.message);
+ 
+        // userGrid.innerHTML = '<p class="message">Failed to load users. Please try again</p>';
+    } finally {
+        isLoading = false;
     }
 
 }
