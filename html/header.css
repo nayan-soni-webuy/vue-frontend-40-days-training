@@ -1,4 +1,4 @@
-*{
+* {
     box-sizing: border-box;
 }
 
@@ -52,40 +52,57 @@ body {
     height: 50px;
 }
 
- /* ############ search box ########## */
+/* ############ search box ########## */
 .search-form {
     flex: 1;
     display: flex;
-    background: #fff; 
+    background: #fff;
     align-items: center;
     height: 45px;
-    padding: 0 20px; 
+    padding: 0 20px;
     border-radius: 999px;
- }
+}
 
- .search-form input {
+.search-form input {
     flex: 1;
     border: 0;
     font-size: 17px;
     outline: 0;
     background: transparent;
- }
+}
 
- .search-form button {
-    border: 0;
-    background: none;
-    font-weight: 600;
+.search-form button {
+    border: none;
+    background: transparent;
     cursor: pointer;
- }
+    font-size: 18px;
+    color: #222;
+}
 
- /* ######## Sign in and Basket ######*/
- .header-actions {
+
+/* ######## Sign in and Basket ######*/
+.header-actions {
     display: flex;
+    align-items: center;
     gap: 50px;
- }
+}
+
+.header-actions a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.header-actions i {
+    font-size: 20px;
+}
 
 
- /* ######## sell to cex button ####### */
+/* ######## sell to cex button ####### */
 .header-main .sell-btn {
     padding: 12px 20px;
     background: #fff;
@@ -107,6 +124,7 @@ body {
 
 .main-nav a {
     color: #fff;
+    font-size: 15px;
     font-weight: 600;
 }
 
@@ -149,7 +167,8 @@ body {
     justify-content: space-between;
     align-items: center;
     padding-top: 40px;
-    flex-shrink: 0; /* heading + close icon = no scroll */
+    flex-shrink: 0;
+    /* heading + close icon = no scroll */
 }
 
 .sidebar nav {
@@ -194,7 +213,7 @@ body {
 
 
 /* section ke beech wali line  */
-.sidebar section + section {
+.sidebar section+section {
     margin-top: 18px;
     border-top: 1px solid #ccc;
 }
@@ -208,7 +227,7 @@ body {
     background: rgba(0, 0, 0, 0.6);
 }
 
-.sidebar:target + .overlay {
+.sidebar:target+.overlay {
     display: block;
 }
 
@@ -217,7 +236,7 @@ body {
 /*^^^^^^^^^^^^ header + sidebar mobile view  ^^^^^^^^^^*/
 @media(max-width: 800px) {
     .header-main {
-        flex-wrap: wrap; 
+        flex-wrap: wrap;
         gap: 16px;
     }
 
