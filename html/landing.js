@@ -17,12 +17,12 @@ const sectionConfig = {
 
 //   blog cards ka data 
 const blogPosts = [
-    {title: 'Extended Xmas returns promise 2026', date: 'Sunday, 1 Nov 2026'},
-    {title: 'Top Cash Ready For Your PS5!', date: 'Monday, 12 Oct 2026'},
-    {title: '5 Year Warranty at CeX!', date: 'Saturday, 10 Jan 2026'},
-    {title: 'Spread the cost with Klarna pay later & pay in 3 at CeX.', date: 'Friday, 9 Jan 2026'},
-    {title: 'Trade in your old tech today', date: 'Thursday, 8 Jan 2026'},
-    {title: 'Why shop pre-owned?', date: 'Wednesday, 7 Jan 2026'},
+    { title: 'Extended Xmas returns promise 2026', date: 'Sunday, 1 Nov 2026' },
+    { title: 'Top Cash Ready For Your PS5!', date: 'Monday, 12 Oct 2026' },
+    { title: '5 Year Warranty at CeX!', date: 'Saturday, 10 Jan 2026' },
+    { title: 'Spread the cost with Klarna pay later & pay in 3 at CeX.', date: 'Friday, 9 Jan 2026' },
+    { title: 'Trade in your old tech today', date: 'Thursday, 8 Jan 2026' },
+    { title: 'Why shop pre-owned?', date: 'Wednesday, 7 Jan 2026' },
 ];
 
 
@@ -36,17 +36,20 @@ async function loadLandingPage() {
         const response = await fetch("landing.html");
         container.innerHTML = await response.text();
         container.classList.add('landing');
-    } catch(error) {
+    } catch (error) {
         console.log('landing.html load ni hua: ', error);
         return;
     }
 
+    //product add to favourite
+    container.addEventListener('click', handleHeartClick); 
+
     //html aane ke baad baki kam krna, warna elemens ni milenge
     document.querySelectorAll('.slider').forEach(setupSlider);
-    await loadProducts(); 
+    await loadProducts();
     renderBlog();
     document.querySelectorAll('.product-section').forEach(setupScroller);
-} 
+}
 
 
 
@@ -59,24 +62,24 @@ function setupSlider(slider) {
 
     function show(index) {
         current = (index + slides.length) % slides.length; //last slide ke baad fir se first slide 
-        slides.forEach(function(slide, n) {
+        slides.forEach(function (slide, n) {
             slide.hidden = n !== current;
         });
-        dots.forEach(function(dot, n) {
+        dots.forEach(function (dot, n) {
             dot.classList.toggle('active', n === current);
         });
     }
 
-    slider.querySelector('.slide-prev').addEventListener('click', function() {
+    slider.querySelector('.slide-prev').addEventListener('click', function () {
         show(current - 1);
     });
 
-    slider.querySelector('.slide-next').addEventListener('click', function() {
+    slider.querySelector('.slide-next').addEventListener('click', function () {
         show(current + 1);
     });
-// -------------------------- debug...............................................
-    dots.forEach(function(dot, n) {
-        dot.addEventListener('click', function() {
+    // -------------------------- debug...............................................
+    dots.forEach(function (dot, n) {
+        dot.addEventListener('click', function () {
             show(n);
         });
     });
@@ -93,7 +96,7 @@ async function loadProducts() {
     try {
 
         const response = await fetch(products_url);
-        if(!response.ok) throw new Error('API error: ' + response.status);
+        if (!response.ok) throw new Error('API error: ' + response.status);
         const data = await response.json();
 
         // her section ke lie products select kro aur cards banao 
@@ -104,7 +107,7 @@ async function loadProducts() {
             row.innerHTML = products.map(makeCard).join('');
         });
 
-    } catch(error) {
+    } catch (error) {
         console.log('Products load ni hua: ', error);
     }
 
@@ -114,11 +117,11 @@ async function loadProducts() {
 
 // %%%%%%%%%%%%%% pahle matching categroy ke products show kro then kam pade to baki ke bhar do
 function pickProducts(all, config) {
-    
+
     let list = all.slice();
 
-    if(config.sortByRating) {
-        list.sort(function(a, b) {
+    if (config.sortByRating) {
+        list.sort(function (a, b) {
             return b.rating - a.rating;
         });
     } else {
@@ -126,7 +129,7 @@ function pickProducts(all, config) {
         const matching = all.filter(function (p) {
             return wanted.includes(p.category);
         });
-        const others = all.filter(function(p) {
+        const others = all.filter(function (p) {
             return !wanted.includes(p.category);
         });
         list = matching.concat(others);
@@ -139,11 +142,17 @@ function pickProducts(all, config) {
 
 //  1 product ka card------------------
 function makeCard(product) {
+    const favourite = isFavourite(product.id); // true/false
+
     return `
         <article class="card">
 
     <img src="${warranty_img}" class="badge" alt="5 year warranty">
-    <button type="button" class="heart" aria-label="Add to favourites">&#9825;</button>
+    
+    <button type="button" class="heart ${favourite ? 'active' : ''}" data-id="${product.id}" 
+        aria-pressed="${favourite}" aria-label="Add to favourites">
+        <i class="${favourite ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+    </button>
 
     <div class="card-img">
         <img src="${product.thumbnail}" alt="${product.title}" loading="lazy">
@@ -190,7 +199,7 @@ function renderBlog() {
 </article>`;
     }).join('');
 
-} 
+}
 
 
 //  step {5} section ke prev next btns ####################
@@ -211,16 +220,43 @@ function setupScroller(section) {
         next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
     }
 
-    prev.addEventListener('click', function() { 
+    prev.addEventListener('click', function () {
         row.scrollBy({ left: -step() });
     });
-    next.addEventListener('click', function() {
+    next.addEventListener('click', function () {
         row.scrollBy({ left: step() });
     });
     row.addEventListener('scroll', updateButtons);
 
     updateButtons();
 
+}
+
+// heart ko filled / empty karna
+function updateHeart(heartButton, isFav) {
+    heartButton.classList.toggle('active', isFav);
+    heartButton.setAttribute('aria-pressed', isFav);
+
+    const icon = heartButton.querySelector('i');
+    icon.classList.toggle('fa-solid', isFav);    // filled
+    icon.classList.toggle('fa-regular', !isFav); // empty
+}
+
+// cards JS se bante hain... isley har card pe ni.. poore container pe ek listener
+function handleHeartClick(event) {
+    const heartButton = event.target.closest('.heart');
+
+    if (heartButton === null) {
+        return;
+    }
+
+    const productId = Number(heartButton.dataset.id);
+    const isFav = toggleFavourite(productId);
+
+    // ek hi product kai sections mein aa sakta hai, to sab hearts update
+    document.querySelectorAll('.heart[data-id="' + productId + '"]').forEach(function (button) {
+        updateHeart(button, isFav);
+    });
 }
 
 

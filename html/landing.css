@@ -1,9 +1,11 @@
 html {
-    scroll-behavior: smooth; /* page vertical scroll */
+    scroll-behavior: smooth;
+    /* page vertical scroll */
 }
 
 .landing {
-    background: #fafafa; /* light grey background home page */
+    background: #fafafa;
+    /* light grey background home page */
     padding-bottom: 60px;
 }
 
@@ -13,7 +15,7 @@ html {
     /* font-weight: 600; */
 }
 
- /* ############# Vanner border par imag ########### */
+/* ############# Vanner border par imag ########### */
 .banner {
     padding: 10px;
     /* border: 1px solid red; */
@@ -22,7 +24,8 @@ html {
 }
 
 .banner-inner {
-    position: relative; /* arros or dots sike acc rahnege */
+    position: relative;
+    /* arros or dots sike acc rahnege */
     height: 260px;
     border-radius: 30px;
     overflow: hidden;
@@ -40,7 +43,8 @@ html {
 }
 
 .slide[hidden] {
-    display: none; /* display flex ne override kr dia tha isley diplay none*/
+    display: none;
+    /* display flex ne override kr dia tha isley diplay none*/
 }
 
 .slide h2 {
@@ -49,15 +53,33 @@ html {
 }
 
 /* slide ke colors img later add on krna h */
-.s-red { background: #c4151c; }
-.s-purple {background: linear-gradient(135deg, #5b21d6, #c026d3); }
-.s-cream { background: #ede6cd; }
-.s-orange { background: #ea6a2f; }
-.s-teal {background: #4a93a8; }
-.s-green { background: #4eb634; }
+.s-red {
+    background: #c4151c;
+}
 
- /* left / right arrows banner */
-.slide-prev, .slide-next {
+.s-purple {
+    background: linear-gradient(135deg, #5b21d6, #c026d3);
+}
+
+.s-cream {
+    background: #ede6cd;
+}
+
+.s-orange {
+    background: #ea6a2f;
+}
+
+.s-teal {
+    background: #4a93a8;
+}
+
+.s-green {
+    background: #4eb634;
+}
+
+/* left / right arrows banner */
+.slide-prev,
+.slide-next {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -72,10 +94,11 @@ html {
 }
 
 /* btns alignment */
-.slide-prev { 
-    left: 14px; 
+.slide-prev {
+    left: 14px;
 }
-.slide-next { 
+
+.slide-next {
     right: 14px;
 }
 
@@ -129,7 +152,7 @@ html {
 
 
 /* ############# product sections ################ */
- /* sirf left padding dena h, taki cards right side screeb k edge takk jayen,
+/* sirf left padding dena h, taki cards right side screeb k edge takk jayen,
  isse 5 cards baad 6th aadha dikega */
 .product-section {
     border: 1px solid green;
@@ -182,8 +205,10 @@ html {
 
 /* ############ product card  ############*/
 .card {
-    position: relative; /* waranty badge + hert isi ke andar*/
-    flex: 0 0 300px; /* widht fix, shrink ni hoga */
+    position: relative;
+    /* waranty badge + hert isi ke andar*/
+    flex: 0 0 300px;
+    /* widht fix, shrink ni hoga */
     display: flex;
     flex-direction: column;
     border: 1px solid #e8e8e8;
@@ -211,7 +236,7 @@ html {
     width: 60px;
 }
 
-.heart {
+/* .heart {
     position: absolute;
     top: 24px;
     right: 18px;
@@ -220,6 +245,33 @@ html {
     font-size: 25px;
     line-height: 1;
     cursor: pointer;
+} */
+
+.heart {
+    position: absolute;
+    top: 24px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    padding: 0;
+    background: rgba(250, 250, 250, 0.65);
+    backdrop-filter: blur(2px);
+    border-radius: 50%;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart i {
+    font-size: 20px;
+}
+
+.heart.active {
+    color: #E20A03;
 }
 
 /* img ke baad ka content  */
@@ -237,7 +289,8 @@ html {
 }
 
 .rating span {
-    color: #f5b301; /* yellow star */
+    color: #f5b301;
+    /* yellow star */
 }
 
 .card-cat {
@@ -318,13 +371,14 @@ html {
     width: 160px;
 }
 
- /* section discover li > div  */
+/* section discover li > div  */
 .tile {
     border: 1px solid #ddd;
     height: 120px;
     margin-bottom: 18px;
     border-radius: 25px;
-    background: #f4f4f4; /* div*/
+    background: #f4f4f4;
+    /* div*/
 }
 
 /* ^^^^^^^^^^^^^^^^^^^^ Promo banner ^^^^^^^^^^^^^^^^^^^^^^  */
