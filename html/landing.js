@@ -191,7 +191,7 @@ function renderBlog() {
 
     <img src="${blog_img}" alt="${post.title}" loading="lazy">
     <div>
-        <p class="blog-label">Cex Blog</p>
+        <p class="blog-label">CEX BLOG</p>
         <h3>${post.title}</h3>
         <p class="blog-date">${post.date}</p>
     </div>

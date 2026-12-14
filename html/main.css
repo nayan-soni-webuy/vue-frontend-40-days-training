@@ -1,4 +1,7 @@
-@import url('https://googleapis.com');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap'); /* google poppins fonts link */ 
+
+/* fontawesome icons link  */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
 
 *{
     font-family: 'Poppins', sans-serif;

@@ -38,18 +38,19 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: 16px;
+    font-size: 14px;
+    gap: 5px;
 }
 
 .menu-icon {
-    font-size: 35px;
+    font-size: 24px;
     line-height: 1;
 }
 
 /* ######### logo ########### */
 .logo img {
     display: block;
-    height: 50px;
+    height: 48px;
 }
 
 /* ############ search box ########## */
@@ -94,7 +95,7 @@ body {
     gap: 5px;
     color: white;
     text-decoration: none;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .header-actions i {
@@ -124,7 +125,7 @@ body {
 
 .main-nav a {
     color: #fff;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
 }
 

@@ -1,12 +1,23 @@
-//  script to load header.html in everyfiles 
-fetch("header.html").then(response => {
-            if(!response.ok) {
-                throw new Error("Header could not be loaded...");
-            }
+// Load header and footer in each page... 
+Promise.all([
+    fetch("header.html").then(response => {
+        if (!response.ok) {
+            throw new Error("Header could not be loaded...");
+        }
+        return response.text();
+    }),
 
-            return response.text();
-        }).then((data => {
-            document.getElementById("header-container").innerHTML = data;
-        })).catch(error => {
-            console.log("Error in loading header: ", error);
-    });
+    fetch("footer.html").then(response => {
+        if (!response.ok) {
+            throw new Error("Footer could not be loaded...");
+        }
+        return response.text();
+    })
+])
+.then(([header, footer]) => {
+    document.getElementById("header-container").innerHTML = header;
+    document.getElementById("footer-container").innerHTML = footer;
+})
+.catch(error => {
+    console.log("Error loading components:", error.message);
+});
